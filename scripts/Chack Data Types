@@ -1,0 +1,3 @@
+--check Data Types in table
+
+exec sp_help 'bronze.crm_prd_info';
