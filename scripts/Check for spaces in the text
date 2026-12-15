@@ -1,0 +1,7 @@
+-- check for unwanted space
+-- expectation: No results
+
+select
+cst_lastname
+from bronze.crm_cust_info
+where cst_lastname != TRIM(cst_lastname)
