@@ -1,0 +1,6 @@
+select 
+COLUMN_NAME,
+count(*)
+from bronze.crm_cust_info
+group by COLUMN_NAME
+having count(*) > 1
