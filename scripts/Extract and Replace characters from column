@@ -1,4 +1,4 @@
---Extract and Replace characters from column
+--Extract, TRIM spaces, and Replace characters from column
 
 SELECT 
 prd_id,
@@ -8,10 +8,10 @@ substring(prd_key,7, LEN(prd_key)) as prd_key, -- extract characters dynamically
 prd_nm,
 isnull(prd_cost,0) as prd_cost, -- replace null values with 0
 case
-when upper(prd_line) = 'M' THEN 'Mountain' --naming the abreviations 
-when upper(prd_line) = 'R' THEN 'Road'
-when upper(prd_line) = 'S' THEN 'Other Sales'
-when upper(prd_line) = 'T' THEN 'Touring'
+when upper(TRIM(prd_line)) = 'M' THEN 'Mountain' --naming the abreviations 
+when upper(TRIM(prd_line)) = 'R' THEN 'Road'
+when upper(TRIM(prd_line)) = 'S' THEN 'Other Sales'
+when upper(TRIM(prd_line)) = 'T' THEN 'Touring'
 else 'n/a'
 end as prd_line,
 prd_start_dt,
