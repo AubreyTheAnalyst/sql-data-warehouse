@@ -6,8 +6,15 @@ prd_key,
 replace(substring(prd_key,1,5),'-', '_') as cat_id, --extract first 5 characters from column and replace characters in the same colummn  
 substring(prd_key,7, LEN(prd_key)) as prd_key, -- extract characters dynamically based on length 
 prd_nm,
-prd_cost,
-prd_line,
+isnull(prd_cost,0) as prd_cost, -- replace null values with 0
+case
+when upper(prd_line) = 'M' THEN 'Mountain' --naming the abreviations 
+when upper(prd_line) = 'R' THEN 'Road'
+when upper(prd_line) = 'S' THEN 'Other Sales'
+when upper(prd_line) = 'T' THEN 'Touring'
+else 'n/a'
+end as prd_line,
 prd_start_dt,
 prd_end_dt
 FROM bronze.crm_prd_info
+
