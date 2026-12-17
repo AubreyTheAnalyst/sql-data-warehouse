@@ -1,0 +1,23 @@
+CREATE VIEW gold.dim_customers AS
+SELECT 
+ROW_NUMBER()OVER(ORDER BY cst_key) AS customer_key,
+ci.cst_id as customer_id,
+ci.cst_key as customer_number,
+ci.cst_firstname as first_name,
+ci.cst_lastname lastname,
+la.cntry as country,
+ci.cst_material_status as marital_status,
+
+CASE 
+WHEN ci.cst_gndr ! = 'n/a' THEN ci.cst_gndr -- CRM is the Master for Gender Info
+Else COALESCE(ca.gen, 'n/a')
+End as gender,
+
+ca.bdate as birthdate,
+ci.cst_create_date as create_date
+
+from silver.crm_cust_info ci 
+left join silver.erp_cust_az12 ca
+on		  ci.cst_key = ca.cid
+left join silver.erp_loc_a101 la
+on		 ci.cst_key = la.cid
