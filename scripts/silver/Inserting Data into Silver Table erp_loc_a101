@@ -1,0 +1,19 @@
+--Inserting Data into Silver Table erp_loc_a101
+INSERT INTO silver.erp_loc_a101(
+
+cid,
+cntry
+)
+SELECT DISTINCT 
+replace(cid,'-', '') as cid,
+CASE 
+	WHEN upper(trim(cntry)) = 'US' THEN 'United States'
+	WHEN upper(trim(cntry))= 'USA' THEN 'United States'
+	WHEN upper(trim(cntry))= 'DE' THEN 'Germany'
+	WHEN upper(trim(cntry))= 'United States' THEN 'United States'
+	WHEN cntry = '' THEN 'n/a'
+	WHEN cntry IS NULL THEN 'n/a'
+	ELSE cntry
+END AS cntry
+FROM BRONZE.erp_loc_a101
+
