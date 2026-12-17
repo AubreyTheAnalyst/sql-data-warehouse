@@ -1,3 +1,10 @@
 --check Data Types in table
 
 exec sp_help 'bronze.crm_prd_info';
+
+          OR
+
+SELECT*
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'silver'
+  AND TABLE_NAME = 'crm_prd_info';
