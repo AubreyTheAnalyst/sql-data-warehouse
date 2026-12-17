@@ -1,0 +1,2 @@
+ALTER TABLE silver.crm_prd_info
+ALTER COLUMN prd_line NVARCHAR(50);
