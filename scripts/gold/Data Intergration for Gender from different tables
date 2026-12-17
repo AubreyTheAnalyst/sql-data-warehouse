@@ -1,0 +1,15 @@
+select distinct
+ci.cst_gndr,
+ca.gen,
+
+CASE 
+WHEN ci.cst_gndr ! = 'n/a' THEN ci.cst_gndr -- CRM is the Master for Gender Info
+Else COALESCE(ca.gen, 'n/a')
+End as new_gen
+
+from silver.crm_cust_info ci 
+left join silver.erp_cust_az12 ca
+on		  ci.cst_key = ca.cid
+left join silver.erp_loc_a101 la
+on		 ci.cst_key = la.cid
+order by 1,2
